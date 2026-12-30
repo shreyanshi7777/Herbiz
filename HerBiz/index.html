@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HerBiz — a supportive digital growth platform for women entrepreneurs.">
+  <title>HerBiz | Ideas into impact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="HerBiz home"><span class="brand-mark">H</span><span>her<span class="brand-accent">biz</span></span></a>
+    <nav id="mainNav" class="nav">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#explore" data-i18n="navExplore">Explore</a>
+      <a href="#resources" data-i18n="navResources">Resources</a>
+      <a href="#portfolio" data-i18n="navPortfolio">My portfolio</a>
+      <a href="#community" data-i18n="navCommunity">Community</a><a href="#feed">Connect</a>
+    </nav>
+    <div class="top-actions">
+      <label class="language-label" for="languageSelect">🌐</label>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option>
+      </select>
+      <a class="button button-small" href="#portfolio" data-i18n="getStarted">Get started</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">A space to learn, connect & grow</span></div>
+        <h1 data-i18n="heroTitle">Your business has a story. <em>Let it grow.</em></h1>
+        <p class="hero-lead" data-i18n="heroLead">A bold, welcoming space for women building businesses: showcase your work, discover practical resources and connect with people who want to see you grow.</p>
+        <div class="hero-buttons"><a class="button" href="#explore" data-i18n="exploreBtn">Explore businesses <span>↗</span></a><a class="text-link" href="#portfolio" data-i18n="buildPortfolio">Build your portfolio →</a></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>👩🏽‍🍳</span><span>🧵</span><span>🎨</span></div><span data-i18n="heroProof">Made to help women-owned ideas get seen.</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-blob"></div>
+        <div class="hero-note note-top"><span>✦</span><div><strong data-i18n="smallSteps">Small steps matter</strong><small data-i18n="keepGoing">Keep growing at your pace</small></div></div>
+        <div class="hero-photo-stack">
+          <img class="hero-main-photo" src="assets/women-business-market.webp" alt="Women entrepreneurs collaborating around a table">
+          <img class="hero-small-photo" src="assets/pottery-maker.webp" alt="Woman shaping a handmade pottery piece in her studio">
+          <div class="hero-photo-caption"><span class="caption-dot"></span><div><strong>Made by her</strong><small>Ideas, craft & ambition</small></div></div>
+        </div>
+        <div class="hero-note note-bottom"><span>♡</span><div><strong data-i18n="youBelong">You belong here</strong><small data-i18n="yourJourney">Your journey is worth sharing</small></div></div>
+      </div>
+    </section>
+
+    <section class="stats-strip"><div><strong>01</strong><span data-i18n="stat1">Showcase your work</span></div><div><strong>02</strong><span data-i18n="stat2">Discover opportunities</span></div><div><strong>03</strong><span data-i18n="stat3">Grow with community</span></div></section>
+
+    <section class="pathway-section">
+      <div class="section-wrap pathway-layout">
+        <div class="pathway-photo-wrap">
+          <img src="assets/pottery-maker.webp" alt="Woman entrepreneur creating pottery in her workshop">
+          <div class="photo-stamp"><span>HER</span><strong>work.</strong></div>
+        </div>
+        <div class="pathway-copy">
+          <span class="eyebrow">FROM IDEA TO IMPACT</span>
+          <h2>Not just a platform.<br><em>A place to move forward.</em></h2>
+          <p>Whether you're shaping your first product, finding customers or looking for a collaborator, HerBiz brings practical tools and people into one welcoming space.</p>
+          <div class="pathway-points">
+            <div><span>01</span><section><strong>Build your foundation</strong><small>Explore learning, business basics and useful support resources.</small></section></div>
+            <div><span>02</span><section><strong>Put your work out there</strong><small>Showcase your products, milestones and the story behind them.</small></section></div>
+            <div><span>03</span><section><strong>Find your people</strong><small>Connect with peers, collaborators and potential supporters.</small></section></div>
+          </div>
+          <a class="button" href="#resources">Explore your next step <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore" class="section-wrap section-pad">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="discoverEyebrow">DISCOVER & SUPPORT</span><h2 data-i18n="exploreTitle">Good ideas deserve <em>to be found.</em></h2><p data-i18n="exploreLead">Explore businesses created with creativity, courage and care.</p></div><a class="text-link" href="#portfolio" data-i18n="listBusiness">List your business →</a></div>
+      <div class="filter-row"><div class="search-box"><span>⌕</span><input id="businessSearch" type="search" placeholder="Search businesses or products..." data-i18n-placeholder="searchPlaceholder"></div><select id="categoryFilter" aria-label="Filter by category"><option value="all" data-i18n="allCategories">All categories</option><option>Fashion</option><option>Food</option><option>Handmade</option><option>Art</option><option>Services</option></select></div>
+      <div id="businessGrid" class="business-grid"></div>
+    </section>
+
+    <section id="boost" class="boost-section"><div class="boost-inner"><div class="boost-symbol">✦</div><div class="boost-copy"><span class="eyebrow" data-i18n="dailyBoost">HER DAILY BOOST</span><h2 data-i18n="boostTitle">A little reminder for <em>your big journey.</em></h2><p id="quoteText">You don't have to have it all figured out to take the next step.</p><span id="quoteAuthor" class="quote-author">— A reminder for today</span></div><button id="newQuote" class="button button-light" data-i18n="newMotivation">New motivation ↻</button></div></section>
+
+    <section id="resources" class="section-wrap section-pad">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="learnGrow">LEARN & GROW</span><h2 data-i18n="resourcesTitle">Helpful things, <em>all in one place.</em></h2><p data-i18n="resourcesLead">Take the next step with practical information and learning resources.</p></div></div>
+      <div class="resource-grid">
+        <article class="resource-card"><div class="resource-icon pink">✿</div><span class="mini-label">01 / START</span><h3 data-i18n="resource1Title">Start your business</h3><p data-i18n="resource1Text">Understand the basics of planning, registration and getting started.</p><a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener" data-i18n="learnMore">Explore resource ↗</a></article>
+        <article class="resource-card"><div class="resource-icon green">₹</div><span class="mini-label">02 / FUND</span><h3 data-i18n="resource2Title">Funding & schemes</h3><p data-i18n="resource2Text">Explore official information about schemes and financial support.</p><a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener" data-i18n="learnMore">Explore resource ↗</a></article>
+        <article class="resource-card"><div class="resource-icon lavender">↗</div><span class="mini-label">03 / MARKET</span><h3 data-i18n="resource3Title">Marketing skills</h3><p data-i18n="resource3Text">Learn how to tell your brand story and reach more customers.</p><a href="https://www.skillindiadigital.gov.in/" target="_blank" rel="noopener" data-i18n="learnMore">Explore resource ↗</a></article>
+      </div>
+      <p class="disclaimer" data-i18n="resourceDisclaimer">Resource links lead to external websites. Please check eligibility and details on official pages.</p>
+    </section>
+
+    <section id="portfolio" class="portfolio-section"><div class="section-wrap section-pad"><div class="section-heading"><div><span class="eyebrow" data-i18n="yourStory">YOUR STORY, YOUR SPACE</span><h2 data-i18n="portfolioTitle">Build a portfolio that <em>speaks for you.</em></h2><p data-i18n="portfolioLead">Bring your milestones, skills and achievements together so customers and collaborators can understand your journey.</p></div></div>
+      <div class="portfolio-layout"><form id="portfolioForm" class="portfolio-form"><h3 data-i18n="addAchievement">Add to your portfolio</h3><label><span data-i18n="yourName">Your name</span><input id="ownerName" required placeholder="e.g. Ananya Rao"></label><label><span data-i18n="businessName">Business / project name</span><input id="portfolioBusiness" placeholder="e.g. Ananya Creates"></label><label><span data-i18n="achievementTitle">Achievement or milestone</span><input id="achievementTitle" required placeholder="e.g. Featured at a local exhibition"></label><label><span data-i18n="achievementDetails">Tell us a little about it</span><textarea id="achievementDetails" rows="3" placeholder="What did you achieve? What did you learn?"></textarea></label><label><span data-i18n="achievementDate">Date or year</span><input id="achievementDate" placeholder="e.g. 2025"></label><button class="button" type="submit" data-i18n="addToPortfolio">Add achievement +</button><p id="formMessage" class="form-message" role="status"></p></form>
+      <div class="portfolio-preview"><div class="portfolio-preview-head"><div><span class="mini-label" data-i18n="portfolioPreview">PORTFOLIO PREVIEW</span><h3 id="previewName">Your name</h3><p id="previewBusiness">Your business or project</p></div><div class="portfolio-avatar">✿</div></div><div class="portfolio-divider"></div><h4 data-i18n="milestones">Milestones & achievements</h4><div id="achievementList" class="achievement-list"><div class="empty-state"><span>✧</span><p data-i18n="emptyPortfolio">Your achievements will appear here. Add your first milestone!</p></div></div><div class="portfolio-foot" data-i18n="portfolioTip">Tip: Include awards, completed training, customer milestones, exhibitions, collaborations and skills.</div></div></div>
+    </div></section>
+
+
+    <section id="feed" class="feed-section">
+      <div class="section-wrap section-pad">
+        <div class="feed-heading">
+          <div><span class="eyebrow">THE HERBIZ CIRCLE</span><h2>Ideas grow <em>when shared.</em></h2><p>Share what you're building, ask for feedback and meet people who can help your idea move forward.</p></div>
+          <div class="network-summary">
+            <div><strong>2.4k</strong><span>community members</span></div>
+            <div><strong>680+</strong><span>connections made</span></div>
+          </div>
+        </div>
+        <div class="feed-layout">
+          <aside class="feed-sidebar">
+            <div class="mini-profile">
+              <div class="profile-cover"></div><div class="profile-avatar">✿</div>
+              <h3>Welcome to HerBiz</h3><p>Your next connection could open a new door.</p>
+              <div class="profile-numbers"><div><strong id="myFollowers">128</strong><span>Followers</span></div><div><strong id="myConnections">46</strong><span>Connections</span></div></div>
+            </div>
+            <div class="feed-tip"><span>✦ A good post idea</span><p>Share a product in progress, a challenge you're solving, or the kind of collaborator you're looking for.</p></div>
+          </aside>
+          <div class="feed-main">
+            <form id="postForm" class="composer">
+              <div class="composer-top"><div class="composer-avatar">H</div><textarea id="postCaption" rows="2" placeholder="What are you working on? Share an idea, ask for suggestions, or find a collaborator..." required></textarea></div>
+              <div id="uploadPreview" class="upload-preview"></div>
+              <div class="composer-actions"><label class="upload-button">▧ Photo / video<input id="postMedia" type="file" accept="image/*,video/*" hidden></label><span class="composer-hint">Be kind. Share thoughtfully.</span><button class="button button-small" type="submit">Publish post ↗</button></div>
+            </form>
+            <div class="feed-filter"><strong>Community posts</strong><span>Ideas · Feedback · Collaborations</span></div>
+            <div id="postFeed" class="post-feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community" class="section-wrap section-pad"><div class="section-heading"><div><span class="eyebrow" data-i18n="together">GROW TOGETHER</span><h2 data-i18n="communityTitle">Every journey can <em>inspire another.</em></h2><p data-i18n="communityLead">A few stories to remind you that progress comes in many forms.</p></div></div><div class="story-grid"><article class="story-card"><div class="story-emoji">🪡</div><p class="story-quote">“I started with one small order. Today, I know my work has a place.”</p><div class="story-person"><strong>Meera S.</strong><span data-i18n="storyFashion">Handmade fashion</span></div></article><article class="story-card"><div class="story-emoji">🍯</div><p class="story-quote">“Learning to share my story helped people connect with my products.”</p><div class="story-person"><strong>Farah K.</strong><span data-i18n="storyFood">Home food business</span></div></article><article class="story-card"><div class="story-emoji">🎨</div><p class="story-quote">“My first exhibition taught me to be proud of how far I had come.”</p><div class="story-person"><strong>Divya R.</strong><span data-i18n="storyArt">Independent artist</span></div></article></div></section>
+  </main>
+  <footer><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">H</span><span>her<span class="brand-accent">biz</span></span></a><p data-i18n="footerText">A space for women to build, share and grow.</p></div><span>© 2026 HerBiz · <span data-i18n="madeWith">Made with purpose</span> ♡</span></footer>
+  <script src="app.js"></script>
+  <script src="marketplace.js"></script>
+</body>
+</html>

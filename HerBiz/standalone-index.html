@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>HerBiz | Shop. Create. Connect. Grow.</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8fc;color:#39253c;
+font-family:Arial,sans-serif}
+header{position:sticky;top:0;background:white;
+padding:14px;display:flex;gap:10px;align-items:center;
+z-index:10;box-shadow:0 2px 10px #e9d8e4}
+.logo{font-size:26px;color:#b42d79;font-weight:bold}
+input,textarea,select{padding:12px;border:1px solid #e5cadb;
+border-radius:10px;font:inherit;max-width:100%}
+header input{flex:1;min-width:30px}
+button{background:#f5dfed;color:#92245f;border:0;
+padding:10px 14px;border-radius:9px;cursor:pointer;
+margin:3px}
+button:hover,.primary{background:#a92d72;color:white}
+nav{width:180px;position:fixed;padding:15px}
+nav button{display:block;width:100%;text-align:left}
+main{margin-left:190px;padding:20px}
+.hero{background:#f5dce9;border-radius:22px;
+display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero div{padding:25px}
+.hero img{width:100%;height:300px;object-fit:cover}
+h1,h2{color:#a42c70}
+.grid{display:grid;grid-template-columns:
+repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:white;border:1px solid #f0dbe7;
+border-radius:15px;padding:12px;margin:10px 0;
+overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover;
+border-radius:12px;background:#f5dce9}
+.card p{font-size:14px}
+.stories{display:flex;gap:15px;overflow:auto}
+.story{text-align:center;min-width:70px;cursor:pointer}
+.story img{width:64px;height:64px;border-radius:50%;
+object-fit:cover;border:3px solid #d34c99}
+.feed{max-width:550px;margin:auto}
+.feed img{height:auto;max-height:480px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+video{width:100%;border-radius:12px;background:black}
+small{color:#816e80}
+footer{padding:30px;text-align:center;color:#a42c70}
+@media(max-width:700px){
+nav{position:sticky;top:60px;width:100%;display:flex;
+overflow:auto;background:white;padding:4px;z-index:5}
+nav button{min-width:max-content;width:auto}
+main{margin:0;padding:10px}
+.hero{grid-template-columns:1fr}
+.hero img{height:210px}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+<header>
+<span class="logo" onclick="go('Home')">✿ HerBiz</span>
+<input id="search" placeholder="Search HerBiz..."
+oninput="searchProducts()">
+<button onclick="go('Wishlist')">♡</button>
+<button onclick="go('Cart')">
+🛒 <span id="count">0</span>
+</button>
+<button onclick="go('Profile')">👤</button>
+</header>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+const menus=['Home','Shop','Videos','Shorts',
+'Social','Explore','Create','Wishlist','Cart',
+'Messages','Seller Hub','Profile'];
+
+let page='Home',cart=[],wishlist=[],posts=[],
+following={},liked={},comments={},orders=[];
+
+const img=id=>
+'https://images.pexels.com/photos/'+id+
+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=650';
+
+const products=[
+{name:'Traditional Jhumka Earrings',price:299,
+image:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=650',
+seller:'Priya Collections'},
+{name:'Handmade Tote Bag',price:499,
+image:'https://images.unsplash.com/photo-1544816155-12df9643f363?w=650',
+seller:'Ananya Handmade'},
+{name:'Scented Candle',price:249,
+image:'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=650',
+seller:'Meera Creations'},
+{name:'Natural Handmade Soap',price:199,
+image:'https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=650',
+seller:'Pure Nature'},
+{name:'Indian Fashion Kurti',price:699,
+image:'https://images.unsplash.com/photo-1597983073493-89e36b9f7e7e?w=650',
+seller:'Indian Threads'},
+{name:'Handcrafted Ceramic Mug',price:349,
+image:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=650',
+seller:'Creative Hands'}
+];
+
+const creators=[
+['Indian Artisan','29400432'],
+['Jewellery Creator','15655287'],
+['Craft Entrepreneur','29400432']
+];
+
+const app=document.getElementById('app');
+
+function esc(x){
+let d=document.createElement('div');
+d.textContent=String(x);return d.innerHTML;
+}
+
+function go(p){page=p;render();window.scrollTo(0,0)}
+
+function add(i){cart.push(i);render()}
+
+function save(i){
+wishlist.includes(i)?
+wishlist=wishlist.filter(x=>x!==i):
+wishlist.push(i);
+render();
+}
+
+function toggle(k){
+liked[k]=!liked[k];render();
+}
+
+function follow(k){
+following[k]=!following[k];render();
+}
+
+function product(i){
+let p=products[i];
+return `<div class="card">
+<img src="${p.image}" alt="${esc(p.name)}"
+onerror="this.alt='Product photo unavailable'">
+<h3>${esc(p.name)}</h3>
+<small>${esc(p.seller)} · ⭐ 4.5</small>
+<p><b>₹${p.price}</b></p>
+<button class="primary" onclick="add(${i})">
+Add to cart</button>
+<button onclick="save(${i})">
+${wishlist.includes(i)?'♥':'♡'}</button>
+<button onclick="add(${i});go('Cart')">Buy now</button>
+</div>`;
+}
+
+function shop(){
+let q=document.getElementById('search').value.toLowerCase();
+return `<h2>Discover products</h2>
+<div class="row">
+<select onchange="document.getElementById('search').value=this.value;searchProducts()">
+<option value="">All categories</option>
+<option>Jhumka</option><option>Bag</option>
+<option>Candle</option><option>Soap</option>
+<option>Kurti</option><option>Mug</option>
+</select></div>
+<div class="grid">`+
+products.map((p,i)=>p.name.toLowerCase().includes(q)?
+product(i):'').join('')+'</div>';
+}
+
+function stories(){
+return '<div class="stories">'+creators.map((c,i)=>
+`<div class="story" onclick="alert('Demo story')">
+<img src="${img(c[1])}"><p>${c[0]}</p></div>`
+).join('')+'</div>';
+}
+
+function feed(){
+return '<div class="feed">'+
+posts.map(p=>`<div class="card">${esc(p)}</div>`).join('')+
+creators.map((c,i)=>`
+<div class="card">
+<b>${c[0]}</b>
+<button onclick="follow(${i})">
+${following[i]?'Following':'Follow'}</button>
+<img src="${img(c[1])}">
+<p>Supporting Indian creativity and small businesses ✨</p>
+<button onclick="toggle(${i})">
+${liked[i]?'♥ Liked':'♡ Like'}</button>
+<button onclick="save(${i})">Save</button>
+<button onclick="navigator.clipboard?.writeText(location.href)">
+Share</button>
+<p><input id="comment${i}" placeholder="Add comment">
+<button onclick="comment(${i})">Post</button></p>
+<p>${esc(comments[i]||'')}</p>
+</div>`).join('')+'</div>';
+}
+
+function comment(i){
+comments[i]=document.getElementById('comment'+i).value;
+render();
+}
+
+function videos(shorts=false){
+return `<h2>${shorts?'HerBiz Shorts':'HerBiz TV'}</h2>
+<p>Discover creators and business tutorials</p>
+<div class="grid">`+creators.map((c,i)=>`
+<div class="card">
+<img src="${img(c[1])}">
+<h3>${['Start a handmade business',
+'Discover Indian jewellery',
+'Support local creators'][i]}</h3>
+<p>${c[0]}</p>
+<button onclick="follow(${i})">
+${following[i]?'Subscribed':'Subscribe'}</button>
+<button onclick="toggle('v${i}')">
+${liked['v'+i]?'♥ Liked':'♡ Like'}</button>
+<button onclick="alert('Add a licensed video in Creator Studio to enable playback')">
+▶ Watch</button>
+</div>`).join('')+'</div>';
+}
+
+function cartPage(){
+return '<h2>Your shopping cart</h2>'+
+cart.map((i,n)=>`
+<div class="card">
+${esc(products[i].name)} — ₹${products[i].price}
+<button onclick="cart.splice(${n},1);render()">Remove</button>
+</div>`).join('')+
+`<h3>Total: ₹${cart.reduce((s,i)=>s+products[i].price,0)}</h3>
+<input id="address" placeholder="Delivery address">
+<select id="payment">
+<option>Cash on delivery</option>
+<option>UPI — demonstration</option>
+</select>
+<button class="primary" onclick="checkout()">Place demo order</button>`;
+}
+
+function checkout(){
+let a=document.getElementById('address').value;
+if(!cart.length||!a){alert('Add products and address');return}
+orders.push([...cart]);cart=[];
+alert('Demo order placed successfully!');
+go('Profile');
+}
+
+function createPage(){
+return `<h2>Creator Studio</h2>
+<div class="card">
+<h3>Create a post</h3>
+<textarea id="post" placeholder="Share your business journey"></textarea>
+<button onclick="publish()">Publish post</button>
+</div>
+<div class="card">
+<h3>Upload photo or video</h3>
+<input type="file" accept="image/*,video/*"
+onchange="preview(this)">
+<div id="preview"></div>
+</div>
+<div class="card">
+<h3>Add a story</h3>
+<button onclick="alert('Demo story added')">Add story</button>
+</div>`;
+}
+
+function preview(input){
+let f=input.files[0];if(!f)return;
+let e=document.createElement(f.type.startsWith('video')?'video':'img');
+e.src=URL.createObjectURL(f);e.style.width='100%';
+if(e.tagName==='VIDEO')e.controls=true;
+document.getElementById('preview').append(e);
+}
+
+function publish(){
+let p=document.getElementById('post').value;
+if(p){posts.unshift(p);go('Social')}
+}
+
+function seller(){
+return `<h2>HerBiz Seller Hub</h2>
+<div class="grid">
+<div class="card">Products<h2>${products.length}</h2></div>
+<div class="card">Demo orders<h2>${orders.length}</h2></div>
+<div class="card">Demo earnings<h2>₹${orders.flat().reduce((s,i)=>s+products[i].price,0)}</h2></div>
+</div>
+<div class="card">
+<h3>Add product</h3>
+<input id="pn" placeholder="Product name">
+<input id="pp" type="number" placeholder="Price">
+<input id="pi" placeholder="Image URL">
+<button onclick="newProduct()">Publish product</button>
+</div>`;
+}
+
+function newProduct(){
+let n=document.getElementById('pn').value,
+p=Number(document.getElementById('pp').value),
+im=document.getElementById('pi').value;
+if(n&&p>0&&im){
+products.push({name:n,price:p,image:im,seller:'My HerBiz Store'});
+go('Shop');
+}else alert('Enter product name, price and image URL');
+}
+
+function render(){
+document.getElementById('count').textContent=cart.length;
+document.getElementById('nav').innerHTML=
+menus.map(m=>`<button class="${m===page?'primary':''}"
+onclick="go('${m}')">${m}</button>`).join('');
+
+const pages={
+Home:`<div class="hero">
+<div><h1>Empower Her. Empower India.</h1>
+<p>Discover products, support Indian entrepreneurs and grow together.</p>
+<button class="primary" onclick="go('Shop')">Explore products</button>
+<button onclick="go('Seller Hub')">Start your business</button></div>
+<img src="${img('29400432')}" alt="Indian artisans"></div>
+<h2>Trending products</h2>${shop()}
+<h2>Discover creators</h2>${stories()}
+${videos()}`,
+Shop:shop(),
+Videos:videos(),
+Shorts:videos(true),
+Social:`<h2>Community</h2>${stories()}${feed()}`,
+Explore:`<h2>Explore HerBiz</h2>${stories()}${shop()}${feed()}`,
+Create:createPage(),
+Wishlist:'<h2>Wishlist</h2><div class="grid">'+
+wishlist.map(product).join('')+'</div>',
+Cart:cartPage(),
+'Seller Hub':seller(),
+Messages:`<h2>Messages</h2>
+<div class="card"><b>HerBiz Community</b>
+<div id="chat"></div>
+<input id="message" placeholder="Type a message">
+<button onclick="sendMessage()">Send</button></div>`,
+Profile:`<h2>My profile</h2>
+<div class="card"><h3>HerBiz Creator</h3>
+<input placeholder="Your name">
+<textarea placeholder="Business bio"></textarea>
+<button onclick="alert('Demo profile saved')">Save profile</button>
+</div><h3>My orders: ${orders.length}</h3>
+<h3>Saved products: ${wishlist.length}</h3>`
+};
+
+app.innerHTML=pages[page]+
+'<footer>HerBiz © 2026 · Shop. Create. Connect. Grow.</footer>';
+}
+
+function sendMessage(){
+let m=document.getElementById('message');
+let p=document.createElement('p');p.textContent=m.value;
+document.getElementById('chat').append(p);m.value='';
+}
+
+function searchProducts(){page='Shop';render()}
+
+render();
+</script>
+<script src="marketplace.js"></script></body>
+</html>
